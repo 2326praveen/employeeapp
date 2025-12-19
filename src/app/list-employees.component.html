@@ -1,0 +1,76 @@
+<div class="employee-list-container">
+  <h2 [ngStyle]="{'color': '#2c3e50', 'text-align': 'center', 'text-shadow': '2px 2px 4px rgba(0,0,0,0.1)'}">Employee List</h2>
+  
+  <!-- Add New Employee Form -->
+  <div class="add-employee-form" [ngClass]="{'form-active': true}">
+    <h3>Add New Employee</h3>
+    <div class="form-grid">
+      <div class="form-group">
+        <label>First Name:</label>
+        <input type="text" [(ngModel)]="newEmployee.firstname" placeholder="Enter first name" />
+      </div>
+      <div class="form-group">
+        <label>Last Name:</label>
+        <input type="text" [(ngModel)]="newEmployee.lastname" placeholder="Enter last name" />
+      </div>
+      <div class="form-group">
+        <label>Date of Joining:</label>
+        <input type="date" [(ngModel)]="newEmployee.doj" />
+      </div>
+      <div class="form-group">
+        <label>Salary:</label>
+        <input type="number" [(ngModel)]="newEmployee.salary" placeholder="Enter salary" />
+      </div>
+    </div>
+    <div class="form-actions">
+      <button (click)="addEmployee()" class="btn-add" [ngStyle]="{'background-color': '#28a745'}">Add Employee</button>
+      <button (click)="resetForm()" class="btn-reset" [ngStyle]="{'background-color': '#6c757d'}">Reset Form</button>
+    </div>
+  </div>
+
+  <!-- Employee Table -->
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>First Name</th>
+        <th>Last Name</th>
+        <th>Full Name</th>
+        <th>Date of Joining</th>
+        <th>Years of Service</th>
+        <th>Salary</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let employee of employees" [ngClass]="getRowClass(employee)">
+        <td [ngStyle]="{'font-weight': 'bold', 'color': '#7f8c8d'}">{{ employee.iud }}</td>
+        <td [ngClass]="{'highlight-text': employee.iud % 2 === 0}">{{ employee.firstname | titlecase }}</td>
+        <td>{{ employee.lastname | uppercase }}</td>
+        <td [ngStyle]="{'font-style': 'italic', 'color': '#34495e'}">{{ employee.firstname + ' ' + employee.lastname | titlecase }}</td>
+        <td>{{ employee.doj | date:'fullDate' }}</td>
+        <td [ngClass]="{'veteran': getYearsOfService(employee.doj) >= 5}">
+          {{ getYearsOfService(employee.doj) }} years
+        </td>
+        <td [ngStyle]="getSalaryStyle(employee.salary)">
+          <span *ngIf="!isEditing(employee.iud)">
+            {{ employee.salary | currency:'USD':'symbol':'1.2-2' }}
+          </span>
+          <div *ngIf="isEditing(employee.iud)" class="edit-salary">
+            <input type="number" [(ngModel)]="editingSalary" class="salary-input" />
+          </div>
+        </td>
+        <td class="action-buttons">
+          <div *ngIf="!isEditing(employee.iud)">
+            <button (click)="startEditSalary(employee)" class="btn-edit" [ngClass]="{'btn-primary': true}">Edit Salary</button>
+            <button (click)="deleteEmployee(employee.iud)" class="btn-delete" [ngStyle]="{'background-color': '#dc3545'}">Delete</button>
+          </div>
+          <div *ngIf="isEditing(employee.iud)">
+            <button (click)="saveSalary(employee)" class="btn-save" [ngStyle]="{'background-color': '#28a745'}">Save</button>
+            <button (click)="cancelEdit()" class="btn-cancel" [ngStyle]="{'background-color': '#6c757d'}">Cancel</button>
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

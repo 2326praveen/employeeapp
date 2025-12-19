@@ -1,0 +1,221 @@
+.employee-list-container {
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
+
+h2 {
+  color: #333;
+  margin-bottom: 20px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+thead {
+  background-color: #4CAF50;
+  color: white;
+}
+
+th, td {
+  padding: 12px 15px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+tbody tr:hover {
+  background-color: #f5f5f5;
+}
+
+tbody tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+th {
+  font-weight: bold;
+  text-transform: uppercase;
+  font-size: 14px;
+}
+
+td {
+  font-size: 14px;
+  color: #555;
+}
+
+/* ngClass styles */
+.high-salary {
+  background-color: #d4edda !important;
+  border-left: 4px solid #28a745;
+}
+
+.medium-salary {
+  background-color: #fff3cd !important;
+  border-left: 4px solid #ffc107;
+}
+
+.low-salary {
+  background-color: #f8d7da !important;
+  border-left: 4px solid #dc3545;
+}
+
+.senior-employee {
+  font-weight: 600;
+  background-color: #e7f3ff !important;
+}
+
+.highlight-text {
+  background-color: #ffffcc;
+  font-weight: 500;
+}
+
+.veteran {
+  color: #155724;
+  font-weight: bold;
+  background-color: #d4edda;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+/* Add Employee Form Styles */
+.add-employee-form {
+  background-color: #f8f9fa;
+  padding: 20px;
+  margin-bottom: 30px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.add-employee-form h3 {
+  margin-top: 0;
+  color: #2c3e50;
+  margin-bottom: 20px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  font-weight: bold;
+  margin-bottom: 5px;
+  color: #495057;
+  font-size: 14px;
+}
+
+.form-group input {
+  padding: 10px;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+  font-size: 14px;
+  transition: border-color 0.3s;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: #4CAF50;
+  box-shadow: 0 0 0 0.2rem rgba(76, 175, 80, 0.25);
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+}
+
+/* Button Styles */
+button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  color: white;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.3s;
+}
+
+button:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+.btn-add, .btn-save {
+  background-color: #28a745;
+}
+
+.btn-reset, .btn-cancel {
+  background-color: #6c757d;
+}
+
+.btn-edit {
+  background-color: #007bff;
+  margin-right: 5px;
+}
+
+.btn-delete {
+  background-color: #dc3545;
+}
+
+.btn-primary {
+  background-color: #007bff;
+}
+
+/* Action Buttons Column */
+.action-buttons {
+  white-space: nowrap;
+}
+
+.action-buttons button {
+  padding: 6px 12px;
+  font-size: 12px;
+  margin-right: 5px;
+}
+
+/* Edit Salary Input */
+.edit-salary {
+  display: flex;
+  align-items: center;
+}
+
+.salary-input {
+  padding: 6px 10px;
+  border: 2px solid #007bff;
+  border-radius: 4px;
+  font-size: 14px;
+  width: 120px;
+}
+
+.salary-input:focus {
+  outline: none;
+  border-color: #0056b3;
+}
+
+/* Form Active State */
+.form-active {
+  animation: slideIn 0.3s ease-in-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
